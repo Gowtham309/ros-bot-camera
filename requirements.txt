@@ -1,0 +1,12 @@
+# Core Dependencies for Rover Vision Perception System
+pyrealsense2>=2.55.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+pyyaml>=6.0
+scipy>=1.10.0
+onnxruntime>=1.16.0
+
+# Desktop Perception Workstation UI & Telemetry
+PySide6-Essentials>=6.5.0
+pyqtgraph>=0.13.0
+psutil>=5.9.0

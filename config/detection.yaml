@@ -1,0 +1,65 @@
+# ==============================================================================
+# Object Detection Configuration
+# ==============================================================================
+detection:
+  model_type: "yolo_onnx"
+  weights: "models/detection/yolov5n.onnx"
+  device: "auto"                         # "auto", "cpu", "cuda", "tensorrt"
+  confidence_threshold: 0.30
+  iou_threshold: 0.45
+  input_size: [640, 640]
+  
+  # Navigation-relevant and everyday office items for testing
+  target_classes:
+    # People & Mobility
+    - person
+    - bicycle
+    # Office Furniture & Fixtures
+    - chair
+    - couch
+    - dining table    # Desks, conference tables, workstations
+    - bench
+    - potted plant
+    - bed
+    # Office Electronics & Workstation Items
+    - laptop
+    - mouse
+    - keyboard
+    - tv              # Computer monitors, displays, screens
+    - cell phone
+    # Everyday Personal & Desk Items
+    - backpack        # Floor / chair obstacles
+    - handbag
+    - suitcase
+    - bottle          # Water bottles, tumblers
+    - cup             # Coffee mugs, cups
+    - book            # Notebooks, folders, manuals
+    - umbrella
+    - clock
+    - scissors
+    # Office Pantry & Background Obstacles
+    - refrigerator
+    - microwave
+    - sink
+    # Vehicles & Animals (Outdoor / Rover Navigation)
+    - car
+    - motorcycle
+    - bus
+    - truck
+    - dog
+    - cat
+    
+  # Depth extraction parameters for detected bounding box
+  depth_sampling:
+    # Sampling window relative to bounding box [x1, y1, x2, y2]
+    # Lower-central portion is closest to the ground contact point
+    x_min_ratio: 0.35
+    x_max_ratio: 0.65
+    y_min_ratio: 0.55
+    y_max_ratio: 0.85
+    min_valid_samples: 12
+    percentile_low: 15.0
+    percentile_high: 85.0
+    max_valid_distance_m: 8.0
+    min_valid_distance_m: 0.20
+    min_distance_confidence: 0.30

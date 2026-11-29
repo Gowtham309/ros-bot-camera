@@ -1,0 +1,117 @@
+# ==============================================================================
+# NVIDIA Jetson Nano Developer Kit 4GB - Perception Configuration
+# Tailored for JetPack 4.6.x (L4T R32.7) / Maxwell GPU / 4GB Unified RAM
+# ==============================================================================
+
+# Hardware and Pipeline Scheduling
+pipeline:
+  async_mode: true
+  target_detection_fps: 8.0          # Decoupled detection rate (5 - 10 FPS)
+  target_terrain_fps: 8.0            # Decoupled terrain recognition rate (5 - 10 FPS)
+  headless: false                    # Set true for maximum performance on rover (no GUI)
+
+# Intel RealSense D435i Configuration
+camera:
+  serial_number: ""                  # Connects to first detected RealSense device
+  align_depth_to_color: true
+  threaded_capture: true             # Non-blocking background grabber (prevents lag)
+  
+  color:
+    width: 640
+    height: 480
+    fps: 15                          # 15 FPS hardware streaming rate
+    format: "bgr8"
+    
+  depth:
+    width: 640
+    height: 480
+    fps: 15
+    format: "z16"
+    
+  # Lightweight post-processing filters tuned for 4GB Nano
+  filters:
+    enable_threshold: true
+    min_distance_m: 0.15             # D435i minimum depth
+    max_distance_m: 6.0              # Navigation range limit
+    enable_spatial: true
+    spatial_smooth_alpha: 0.50
+    spatial_smooth_delta: 20
+    enable_temporal: false           # Disabled on Nano to save CPU cycles
+    enable_hole_filling: true
+    hole_filling_mode: 1
+    
+  health:
+    max_frame_delay_sec: 1.5
+    min_valid_depth_ratio: 0.30
+    reconnect_attempts: 5
+
+# Object Detection & 3D Spatial Localization (YOLOv5n)
+detection:
+  model_type: "yolo_onnx"
+  weights: "models/detection/yolov5n.onnx"
+  device: "tensorrt"                 # Prioritizes TensorRT -> CUDA -> CPU
+  prefer_fp16: true                  # Use FP16 on Jetson Nano Maxwell GPU
+  confidence_threshold: 0.35
+  iou_threshold: 0.45
+  input_size: [640, 640]
+  
+  # Lightweight Object Tracking & Distance Smoothing
+  tracking:
+    enable: true
+    iou_threshold: 0.30
+    max_age_frames: 6                # Drops stale tracks after ~0.75s
+    smooth_alpha: 0.65               # Exponential moving average filter weight
+    
+  # Ground Contact Depth Sampling
+  depth_sampling:
+    x_min_ratio: 0.35
+    x_max_ratio: 0.65
+    y_min_ratio: 0.55
+    y_max_ratio: 0.85
+    min_valid_samples: 10
+    percentile_low: 15.0
+    percentile_high: 85.0
+    min_valid_distance_m: 0.20
+    max_valid_distance_m: 8.0
+    min_distance_confidence: 0.30
+
+  # Target Classes for Rover Navigation & Office Testing
+  target_classes:
+    - person
+    - bicycle
+    - chair
+    - couch
+    - dining table
+    - backpack
+    - bottle
+    - laptop
+    - tv
+    - suitcase
+    - potted plant
+
+# Classical Multi-Cue Terrain Recognition
+segmentation:
+  model_type: "multicue_spectral"
+  confidence_threshold: 0.38
+  processing_scale: 0.50             # Slices ground ROI and scales to save 4x compute on Nano
+  temporal_smoothing: true           # Rolling average eliminates frame-to-frame flicker
+  temporal_window: 5
+  
+  roi:
+    top_ratio: 0.45                  # Lower 55% of image (ground contact area)
+    bottom_ratio: 1.00
+    left_ratio: 0.00
+    right_ratio: 1.00
+    
+  features:
+    enable_grout_detection: true     # Morphological tile seam extractor
+    enable_vein_detection: true      # Black top-hat marble variegation
+    enable_crystalline_speckle: true # Local micro-variance for granite
+    enable_grain_anisotropy: true    # Directional wood grain
+    glare_saturation_threshold: 225
+
+# Performance Monitoring & Thermal Alerts
+diagnostics:
+  sample_interval_sec: 1.0
+  ram_warning_threshold_pct: 85.0    # OOM risk warning for 4GB RAM
+  temp_warning_threshold_c: 75.0     # Thermal throttling warning

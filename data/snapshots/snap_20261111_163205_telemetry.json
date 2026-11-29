@@ -1,0 +1,365 @@
+{
+  "timestamp": 1794394925.737708,
+  "camera": {
+    "is_connected": true,
+    "connection_status": "CONNECTED",
+    "device_name": "RealSense D435I",
+    "serial_number": "261222076261",
+    "firmware_version": "5.17.3.10",
+    "usb_type_descriptor": "3.2",
+    "rgb_fps": 15.0,
+    "depth_fps": 15.0,
+    "fps_actual": 15.0,
+    "frame_delay_ms": 66.8,
+    "valid_depth_ratio": 0.999,
+    "consecutive_dropped_frames": 0,
+    "total_dropped_frames": 0,
+    "reconnect_count": 10,
+    "is_healthy": true
+  },
+  "detections": [
+    {
+      "class_name": "person",
+      "class_id": 0,
+      "confidence": 0.775,
+      "bbox": [
+        220,
+        157,
+        253,
+        213
+      ],
+      "center": [
+        236.5,
+        185.0
+      ],
+      "bottom_center": [
+        236.5,
+        213.0
+      ],
+      "axial_depth_m": 4.907,
+      "euclidean_range_m": 4.961,
+      "distance_m": 4.907,
+      "point_3d": [
+        -0.68,
+        -0.27,
+        4.907
+      ],
+      "distance_confidence": 1.0,
+      "is_distance_valid": true,
+      "rejection_reason": ""
+    },
+    {
+      "class_name": "chair",
+      "class_id": 56,
+      "confidence": 0.76,
+      "bbox": [
+        463,
+        142,
+        619,
+        336
+      ],
+      "center": [
+        541.0,
+        239.0
+      ],
+      "bottom_center": [
+        541.0,
+        336.0
+      ],
+      "axial_depth_m": 1.634,
+      "euclidean_range_m": 1.755,
+      "distance_m": 1.634,
+      "point_3d": [
+        0.593,
+        0.241,
+        1.634
+      ],
+      "distance_confidence": 0.992,
+      "is_distance_valid": true,
+      "rejection_reason": ""
+    },
+    {
+      "class_name": "chair",
+      "class_id": 56,
+      "confidence": 0.664,
+      "bbox": [
+        322,
+        182,
+        359,
+        229
+      ],
+      "center": [
+        340.5,
+        205.5
+      ],
+      "bottom_center": [
+        340.5,
+        229.0
+      ],
+      "axial_depth_m": 4.868,
+      "euclidean_range_m": 4.873,
+      "distance_m": 4.868,
+      "point_3d": [
+        0.159,
+        -0.139,
+        4.868
+      ],
+      "distance_confidence": 0.999,
+      "is_distance_valid": true,
+      "rejection_reason": ""
+    },
+    {
+      "class_name": "chair",
+      "class_id": 56,
+      "confidence": 0.496,
+      "bbox": [
+        256,
+        182,
+        285,
+        210
+      ],
+      "center": [
+        270.5,
+        196.0
+      ],
+      "bottom_center": [
+        270.5,
+        210.0
+      ],
+      "axial_depth_m": 5.026,
+      "euclidean_range_m": 5.052,
+      "distance_m": 5.026,
+      "point_3d": [
+        -0.415,
+        -0.301,
+        5.026
+      ],
+      "distance_confidence": 0.999,
+      "is_distance_valid": true,
+      "rejection_reason": ""
+    },
+    {
+      "class_name": "chair",
+      "class_id": 56,
+      "confidence": 0.39,
+      "bbox": [
+        589,
+        149,
+        637,
+        312
+      ],
+      "center": [
+        613.0,
+        230.5
+      ],
+      "bottom_center": [
+        613.0,
+        312.0
+      ],
+      "axial_depth_m": 1.498,
+      "euclidean_range_m": 1.67,
+      "distance_m": 1.498,
+      "point_3d": [
+        0.721,
+        0.162,
+        1.498
+      ],
+      "distance_confidence": 0.995,
+      "is_distance_valid": true,
+      "rejection_reason": ""
+    },
+    {
+      "class_name": "chair",
+      "class_id": 56,
+      "confidence": 0.351,
+      "bbox": [
+        547,
+        137,
+        637,
+        229
+      ],
+      "center": [
+        592.0,
+        183.0
+      ],
+      "bottom_center": [
+        592.0,
+        229.0
+      ],
+      "axial_depth_m": 2.249,
+      "euclidean_range_m": 2.464,
+      "distance_m": 2.249,
+      "point_3d": [
+        1.004,
+        -0.064,
+        2.249
+      ],
+      "distance_confidence": 0.927,
+      "is_distance_valid": true,
+      "rejection_reason": ""
+    },
+    {
+      "class_name": "clock",
+      "class_id": 74,
+      "confidence": 0.349,
+      "bbox": [
+        58,
+        110,
+        97,
+        143
+      ],
+      "center": [
+        77.5,
+        126.5
+      ],
+      "bottom_center": [
+        77.5,
+        143.0
+      ],
+      "axial_depth_m": 4.868,
+      "euclidean_range_m": 5.309,
+      "distance_m": 4.868,
+      "point_3d": [
+        -1.949,
+        -0.829,
+        4.868
+      ],
+      "distance_confidence": 0.998,
+      "is_distance_valid": true,
+      "rejection_reason": ""
+    },
+    {
+      "class_name": "chair",
+      "class_id": 56,
+      "confidence": 0.323,
+      "bbox": [
+        601,
+        143,
+        638,
+        234
+      ],
+      "center": [
+        619.5,
+        188.5
+      ],
+      "bottom_center": [
+        619.5,
+        234.0
+      ],
+      "axial_depth_m": 1.46,
+      "euclidean_range_m": 1.627,
+      "distance_m": 1.46,
+      "point_3d": [
+        0.718,
+        -0.03,
+        1.46
+      ],
+      "distance_confidence": 0.993,
+      "is_distance_valid": true,
+      "rejection_reason": ""
+    },
+    {
+      "class_name": "chair",
+      "class_id": 56,
+      "confidence": 0.304,
+      "bbox": [
+        265,
+        208,
+        326,
+        228
+      ],
+      "center": [
+        295.5,
+        218.0
+      ],
+      "bottom_center": [
+        295.5,
+        228.0
+      ],
+      "axial_depth_m": 4.868,
+      "euclidean_range_m": 4.874,
+      "distance_m": 4.868,
+      "point_3d": [
+        -0.202,
+        -0.147,
+        4.868
+      ],
+      "distance_confidence": 0.992,
+      "is_distance_valid": true,
+      "rejection_reason": ""
+    }
+  ],
+  "terrain": {
+    "dominant_terrain": "tile_ceramic_vitrified",
+    "dominant_domain": "INDOOR",
+    "dominant_display": "Tile (Ceramic/Vitrified)",
+    "dominant_proportion": 0.317,
+    "mean_confidence": 0.531,
+    "inference_time_ms": 268.43,
+    "top_predictions": [
+      {
+        "class": "tile_ceramic_vitrified",
+        "display": "Tile (Ceramic/Vitrified)",
+        "proportion": 0.317,
+        "confidence": 0.752,
+        "domain": "INDOOR"
+      },
+      {
+        "class": "grass",
+        "display": "Grass",
+        "proportion": 0.199,
+        "confidence": 0.808,
+        "domain": "OUTDOOR"
+      },
+      {
+        "class": "wood_laminate",
+        "display": "Wood / Laminate Floor",
+        "proportion": 0.04,
+        "confidence": 0.687,
+        "domain": "INDOOR"
+      }
+    ],
+    "class_proportions": {
+      "unknown": 0.365,
+      "concrete_outdoor": 0.0,
+      "asphalt": 0.004,
+      "grass": 0.199,
+      "gravel": 0.023,
+      "sand": 0.007,
+      "soil": 0.013,
+      "mud": 0.001,
+      "wet_surface": 0.0,
+      "tile_ceramic_vitrified": 0.317,
+      "carpet": 0.006,
+      "marble": 0.0,
+      "granite": 0.005,
+      "polished_stone": 0.0,
+      "concrete_floor": 0.0,
+      "wood_laminate": 0.04,
+      "vinyl_linoleum": 0.0,
+      "rubber_floor": 0.004,
+      "indoor_mat": 0.017
+    },
+    "class_confidences": {
+      "unknown": 0.165,
+      "concrete_outdoor": 0.0,
+      "asphalt": 0.742,
+      "grass": 0.808,
+      "gravel": 0.506,
+      "sand": 0.497,
+      "soil": 0.546,
+      "mud": 0.472,
+      "wet_surface": 0.0,
+      "tile_ceramic_vitrified": 0.752,
+      "carpet": 0.522,
+      "marble": 0.0,
+      "granite": 0.546,
+      "polished_stone": 0.0,
+      "concrete_floor": 0.0,
+      "wood_laminate": 0.687,
+      "vinyl_linoleum": 0.0,
+      "rubber_floor": 0.52,
+      "indoor_mat": 0.668
+    }
+  }
+}

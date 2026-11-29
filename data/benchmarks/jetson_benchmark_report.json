@@ -1,0 +1,117 @@
+{
+  "timestamp": 1794819401.419499,
+  "environment": {
+    "platform_system": "Windows",
+    "platform_machine": "AMD64",
+    "python_version": "3.13.2",
+    "is_jetson": false,
+    "jetson_model": "Non-Jetson (Host PC)",
+    "l4t_version": "N/A",
+    "jetpack_version": "N/A",
+    "cuda_available": false,
+    "cuda_version": "N/A",
+    "cudnn_version": "N/A",
+    "tensorrt_available": false,
+    "tensorrt_version": "N/A",
+    "opencv_version": "5.0.0",
+    "opencv_cuda_enabled": false,
+    "onnxruntime_version": "1.31.1",
+    "onnx_providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "realsense_version": "2.59.1",
+    "camera_connected": true,
+    "camera_usb_descriptor": "3.2",
+    "total_ram_gb": 15.69,
+    "available_ram_gb": 4.54,
+    "total_swap_gb": 5.5,
+    "cpu_cores": 16,
+    "dependency_status": {
+      "pyrealsense2": "Installed (2.59.1)",
+      "opencv": "Installed (5.0.0, CUDA=False)",
+      "onnxruntime": "Installed (1.31.1) [CPU only]",
+      "PySide6": "Installed (6.12.0) - Suitable for PC Workstation"
+    },
+    "recommendations": []
+  },
+  "stages": {
+    "stage_a_camera": {
+      "status": "PASSED",
+      "device_name": "RealSense D435I",
+      "serial_number": "261222076261",
+      "usb_descriptor": "3.2",
+      "depth_scale": 0.0010000000474974513,
+      "target_fps": 15,
+      "measured_fps": 14.8,
+      "avg_frame_latency_ms": 57.28,
+      "p95_frame_latency_ms": 58.02,
+      "mean_valid_depth_pct": 100.0,
+      "dropped_frames": 0
+    },
+    "stage_b_depth_scale": {
+      "status": "PASSED",
+      "ground_truth_m": 3.0,
+      "estimated_distance_m": 3.0002,
+      "absolute_error_cm": 0.019,
+      "distance_confidence": 0.999,
+      "sample_point_3d": [
+        0.0,
+        0.543,
+        3.0
+      ],
+      "ground_contact_3d": [
+        0.0,
+        0.988,
+        3.0
+      ],
+      "execution_time_us": 17840.4
+    },
+    "stage_c_yolo": {
+      "status": "PASSED",
+      "backend_name": "ONNX-Runtime (CPUExecutionProvider)",
+      "input_resolution": [
+        640,
+        640
+      ],
+      "iterations": 25,
+      "avg_latency_ms": 62.75,
+      "min_latency_ms": 51.24,
+      "max_latency_ms": 76.88,
+      "p95_latency_ms": 73.69,
+      "throughput_fps": 15.9
+    },
+    "stage_d_terrain": {
+      "status": "PASSED",
+      "full_scale_1_0_ms": 68.25,
+      "full_scale_fps": 14.7,
+      "opt_scale_0_5_ms": 16.45,
+      "opt_scale_fps": 60.8,
+      "speedup_factor": 4.15,
+      "classified_dominant": "tile_ceramic_vitrified",
+      "classification_match": true
+    },
+    "stage_e_pipeline": {
+      "status": "PASSED",
+      "duration_sec": 8.0,
+      "total_outputs": 120,
+      "pipeline_delivery_fps": 15.0,
+      "camera_fps": 7.7,
+      "detection_fps": 8.1,
+      "terrain_fps": 7.8,
+      "ram_usage_percent": 74.1,
+      "cpu_usage_percent": 32.8
+    },
+    "stage_f_stability": {
+      "status": "PASSED",
+      "duration_minutes": 0.2,
+      "total_frames_processed": 180,
+      "mean_pipeline_fps": 13.8,
+      "min_pipeline_fps": 0.0,
+      "peak_ram_percent": 75.7,
+      "mean_ram_percent": 75.1,
+      "peak_temp_c": null,
+      "thermal_throttling_detected": false
+    }
+  }
+}

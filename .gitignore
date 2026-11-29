@@ -1,0 +1,36 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.bak
+
+# Hardware-specific installers and heavy binary executables
+RealSense.SDK-WIN10-*.exe
+*.exe
+
+# Hardware-specific compiled TensorRT engines
+*.engine
+*.plan
+
+# Large raw video/frame capture sequences (prevent bloating GitHub repo)
+data/raw/*
+!data/raw/.gitkeep
+
+# Environments & virtualenvs
+.env
+.venv
+env/
+venv/
+ENV/
+
+# IDE and Editor configuration
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,245 @@
+{
+  "timestamp": 1794394629.1473083,
+  "camera": {
+    "is_connected": true,
+    "connection_status": "CONNECTED",
+    "device_name": "RealSense D435I",
+    "serial_number": "261222076261",
+    "firmware_version": "5.17.3.10",
+    "usb_type_descriptor": "3.2",
+    "rgb_fps": 15.0,
+    "depth_fps": 15.0,
+    "fps_actual": 15.0,
+    "frame_delay_ms": 66.3,
+    "valid_depth_ratio": 0.999,
+    "consecutive_dropped_frames": 0,
+    "total_dropped_frames": 3,
+    "reconnect_count": 1,
+    "is_healthy": true
+  },
+  "detections": [
+    {
+      "class_name": "chair",
+      "class_id": 56,
+      "confidence": 0.598,
+      "bbox": [
+        57,
+        215,
+        160,
+        323
+      ],
+      "center": [
+        108.5,
+        269.0
+      ],
+      "bottom_center": [
+        108.5,
+        323.0
+      ],
+      "axial_depth_m": 2.114,
+      "euclidean_range_m": 2.255,
+      "distance_m": 2.114,
+      "point_3d": [
+        -0.738,
+        0.267,
+        2.114
+      ],
+      "distance_confidence": 0.996,
+      "is_distance_valid": true,
+      "rejection_reason": ""
+    },
+    {
+      "class_name": "chair",
+      "class_id": 56,
+      "confidence": 0.519,
+      "bbox": [
+        268,
+        221,
+        406,
+        316
+      ],
+      "center": [
+        337.0,
+        268.5
+      ],
+      "bottom_center": [
+        337.0,
+        316.0
+      ],
+      "axial_depth_m": 1.453,
+      "euclidean_range_m": 1.463,
+      "distance_m": 1.453,
+      "point_3d": [
+        0.039,
+        0.167,
+        1.453
+      ],
+      "distance_confidence": 0.992,
+      "is_distance_valid": true,
+      "rejection_reason": ""
+    },
+    {
+      "class_name": "chair",
+      "class_id": 56,
+      "confidence": 0.494,
+      "bbox": [
+        185,
+        219,
+        273,
+        312
+      ],
+      "center": [
+        229.0,
+        265.5
+      ],
+      "bottom_center": [
+        229.0,
+        312.0
+      ],
+      "axial_depth_m": 1.862,
+      "euclidean_range_m": 1.894,
+      "distance_m": 1.862,
+      "point_3d": [
+        -0.281,
+        0.201,
+        1.862
+      ],
+      "distance_confidence": 0.854,
+      "is_distance_valid": true,
+      "rejection_reason": ""
+    },
+    {
+      "class_name": "tv",
+      "class_id": 62,
+      "confidence": 0.437,
+      "bbox": [
+        431,
+        162,
+        638,
+        342
+      ],
+      "center": [
+        534.5,
+        252.0
+      ],
+      "bottom_center": [
+        534.5,
+        342.0
+      ],
+      "axial_depth_m": 0.81,
+      "euclidean_range_m": 0.868,
+      "distance_m": 0.81,
+      "point_3d": [
+        0.285,
+        0.128,
+        0.81
+      ],
+      "distance_confidence": 0.997,
+      "is_distance_valid": true,
+      "rejection_reason": ""
+    },
+    {
+      "class_name": "chair",
+      "class_id": 56,
+      "confidence": 0.326,
+      "bbox": [
+        19,
+        232,
+        54,
+        266
+      ],
+      "center": [
+        36.5,
+        249.0
+      ],
+      "bottom_center": [
+        36.5,
+        266.0
+      ],
+      "axial_depth_m": 5.026,
+      "euclidean_range_m": 5.551,
+      "distance_m": 5.026,
+      "point_3d": [
+        -2.351,
+        0.162,
+        5.026
+      ],
+      "distance_confidence": 1.0,
+      "is_distance_valid": true,
+      "rejection_reason": ""
+    }
+  ],
+  "terrain": {
+    "dominant_terrain": "tile_ceramic_vitrified",
+    "dominant_domain": "INDOOR",
+    "dominant_display": "Tile (Ceramic/Vitrified)",
+    "dominant_proportion": 0.495,
+    "mean_confidence": 0.487,
+    "inference_time_ms": 295.99,
+    "top_predictions": [
+      {
+        "class": "tile_ceramic_vitrified",
+        "display": "Tile (Ceramic/Vitrified)",
+        "proportion": 0.495,
+        "confidence": 0.693,
+        "domain": "INDOOR"
+      },
+      {
+        "class": "grass",
+        "display": "Grass",
+        "proportion": 0.068,
+        "confidence": 0.714,
+        "domain": "OUTDOOR"
+      },
+      {
+        "class": "gravel",
+        "display": "Gravel",
+        "proportion": 0.023,
+        "confidence": 0.497,
+        "domain": "OUTDOOR"
+      }
+    ],
+    "class_proportions": {
+      "unknown": 0.367,
+      "concrete_outdoor": 0.0,
+      "asphalt": 0.0,
+      "grass": 0.068,
+      "gravel": 0.023,
+      "sand": 0.0,
+      "soil": 0.006,
+      "mud": 0.0,
+      "wet_surface": 0.004,
+      "tile_ceramic_vitrified": 0.495,
+      "carpet": 0.014,
+      "marble": 0.0,
+      "granite": 0.007,
+      "polished_stone": 0.0,
+      "concrete_floor": 0.0,
+      "wood_laminate": 0.009,
+      "vinyl_linoleum": 0.0,
+      "rubber_floor": 0.0,
+      "indoor_mat": 0.006
+    },
+    "class_confidences": {
+      "unknown": 0.156,
+      "concrete_outdoor": 0.0,
+      "asphalt": 0.0,
+      "grass": 0.714,
+      "gravel": 0.497,
+      "sand": 0.0,
+      "soil": 0.502,
+      "mud": 0.39,
+      "wet_surface": 0.762,
+      "tile_ceramic_vitrified": 0.693,
+      "carpet": 0.475,
+      "marble": 0.0,
+      "granite": 0.573,
+      "polished_stone": 0.0,
+      "concrete_floor": 0.0,
+      "wood_laminate": 0.573,
+      "vinyl_linoleum": 0.0,
+      "rubber_floor": 0.39,
+      "indoor_mat": 0.677
+    }
+  }
+}

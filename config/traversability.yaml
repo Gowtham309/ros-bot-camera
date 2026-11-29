@@ -1,0 +1,38 @@
+# ==============================================================================
+# Traversability Estimation Configuration
+# ==============================================================================
+traversability:
+  # Cost weights for fusing semantic terrain and geometric hazards
+  weights:
+    slope: 0.35
+    roughness: 0.25
+    step_height: 0.25
+    semantic_penalty: 0.15
+    
+  # Semantic terrain base risk scores (0.0 = safe, 1.0 = impassable)
+  # NOTE: These are prior risk estimates, not direct friction measurements.
+  semantic_risk:
+    indoor_tile: 0.02   # Very smooth, low mobility risk for indoor rover
+    concrete: 0.05
+    asphalt: 0.05
+    carpet: 0.05        # High traction, low slip
+    grass: 0.20
+    gravel: 0.35
+    soil: 0.40
+    sand: 0.60
+    wet_surface: 0.65
+    mud: 0.85
+    unknown: 0.50
+
+  # Geometric thresholds
+  thresholds:
+    critical_slope_deg: 25.0
+    critical_roughness_m: 0.08
+    critical_step_m: 0.08
+    
+  # Confidence gating
+  reliability:
+    min_depth_density: 0.20
+    min_geometry_confidence: 0.40
+    low_confidence_fallback_risk: 0.50
+

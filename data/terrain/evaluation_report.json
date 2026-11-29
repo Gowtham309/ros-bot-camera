@@ -1,0 +1,292 @@
+{
+  "timestamp": "2026-11-11 16:28:10",
+  "overall_accuracy": 0.4944,
+  "macro_f1": 0.4045,
+  "macro_precision": 0.3654,
+  "macro_recall": 0.4944,
+  "mean_iou": 0.4545,
+  "mean_latency_ms": 280.09,
+  "estimated_fps": 3.6,
+  "evaluated_classes": [
+    "asphalt",
+    "carpet",
+    "concrete_floor",
+    "granite",
+    "grass",
+    "indoor_mat",
+    "marble",
+    "polished_stone",
+    "rubber_floor",
+    "tile_ceramic_vitrified",
+    "wet_surface",
+    "wood_laminate"
+  ],
+  "per_class_metrics": {
+    "asphalt": {
+      "display_name": "Asphalt",
+      "domain": "OUTDOOR",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "support": 15
+    },
+    "carpet": {
+      "display_name": "Carpet",
+      "domain": "INDOOR",
+      "precision": 1.0,
+      "recall": 0.9333,
+      "f1_score": 0.9655,
+      "support": 15
+    },
+    "concrete_floor": {
+      "display_name": "Concrete Floor (Indoor)",
+      "domain": "INDOOR",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "support": 15
+    },
+    "granite": {
+      "display_name": "Granite",
+      "domain": "INDOOR",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 15
+    },
+    "grass": {
+      "display_name": "Grass",
+      "domain": "OUTDOOR",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 15
+    },
+    "indoor_mat": {
+      "display_name": "Indoor Mat",
+      "domain": "INDOOR",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "support": 15
+    },
+    "marble": {
+      "display_name": "Marble",
+      "domain": "INDOOR",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "support": 15
+    },
+    "polished_stone": {
+      "display_name": "Polished Stone",
+      "domain": "INDOOR",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "support": 15
+    },
+    "rubber_floor": {
+      "display_name": "Rubber Floor",
+      "domain": "INDOOR",
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1_score": 0.6667,
+      "support": 15
+    },
+    "tile_ceramic_vitrified": {
+      "display_name": "Tile (Ceramic/Vitrified)",
+      "domain": "INDOOR",
+      "precision": 0.3846,
+      "recall": 1.0,
+      "f1_score": 0.5556,
+      "support": 15
+    },
+    "wet_surface": {
+      "display_name": "Wet Surface",
+      "domain": "OUTDOOR",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "support": 15
+    },
+    "wood_laminate": {
+      "display_name": "Wood / Laminate Floor",
+      "domain": "INDOOR",
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1_score": 0.6667,
+      "support": 15
+    }
+  },
+  "confusion_matrix": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      15,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      14,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      15,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      15,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      15
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      15,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      15,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      15,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      15,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      15
+    ]
+  ]
+}

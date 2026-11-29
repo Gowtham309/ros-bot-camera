@@ -1,0 +1,52 @@
+# ==============================================================================
+# Intel RealSense D435i Configuration
+# ==============================================================================
+camera:
+  # Device selection (empty string selects first detected RealSense device)
+  serial_number: ""
+  
+  # Stream Resolutions and Frame Rates
+  color:
+    width: 640
+    height: 480
+    fps: 15
+    format: "bgr8"  # Options: bgr8, rgb8
+    
+  depth:
+    width: 640
+    height: 480
+    fps: 15
+    format: "z16"
+    
+  # Alignment: Align depth stream to color stream coordinate frame
+  align_depth_to_color: true
+  
+  # Post-Processing Filters
+  filters:
+    enable_decimation: false
+    decimation_magnitude: 2
+    
+    enable_spatial: true
+    spatial_smooth_alpha: 0.5
+    spatial_smooth_delta: 20
+    spatial_magnitude: 2
+    spatial_hole_fill: 0
+    
+    enable_temporal: true
+    temporal_smooth_alpha: 0.4
+    temporal_smooth_delta: 20
+    
+    enable_hole_filling: true
+    hole_filling_mode: 1  # 0: fill from left, 1: farest from around, 2: nearest from around
+    
+    enable_threshold: true
+    min_distance_m: 0.15   # RealSense D435i minimum depth range
+    max_distance_m: 6.0    # Usable ground/obstacle range for rover navigation
+
+  # Health Monitoring & Reliability Parameters
+  health:
+    max_frame_delay_sec: 1.0
+    min_valid_depth_ratio: 0.35  # Alert if valid depth pixels fall below this ratio in center ROI
+    reconnect_attempts: 3
+    reconnect_interval_sec: 2.0
+

@@ -1,0 +1,73 @@
+# ==============================================================================
+# Terrain Segmentation Configuration - Indoor Flooring & Outdoor Mobility
+# ==============================================================================
+segmentation:
+  # Model engine: "multicue_spectral" or "onnx_semantic"
+  model_type: "multicue_spectral"
+  weights: ""  # Optional path to ONNX model weights
+  device: "auto"
+  confidence_threshold: 0.38  # Predictions below this confidence become 'unknown'
+  
+  # Ground Region of Interest (lower portion of the image where ground/terrain is visible)
+  roi:
+    top_ratio: 0.45      # Ignore upper 45% (sky, ceiling, horizon, upper walls)
+    bottom_ratio: 1.00   # Extends to bottom edge
+    left_ratio: 0.00
+    right_ratio: 1.00
+    
+  # Spatial processing resolution (downsample factor for superpixel/patch texture analysis)
+  patch_size: 8          # 8x8 pixel local patch for texture & color feature extraction
+
+  # Advanced Indoor Flooring Feature Extraction Parameters
+  features:
+    enable_grout_detection: true        # Detect rectilinear tile grout lines
+    enable_vein_detection: true         # Detect marble branching variegation
+    enable_crystalline_speckle: true    # Detect granite salt-and-pepper grain
+    enable_grain_anisotropy: true       # Detect wood plank directional striations
+    glare_saturation_threshold: 225     # Ceiling light / window specular glare cutoff
+    grout_line_min_length: 12           # Minimum pixel length for linear grout segments
+  
+  # Semantic classes mapped to navigation categories
+  # Domain: [INDOOR], [OUTDOOR], or [UNKNOWN]
+  classes:
+    0: "unknown"
+    1: "concrete_outdoor"        # Outdoor concrete walkways, curbs, slabs
+    2: "asphalt"                 # Roads, parking lots, tarmac
+    3: "grass"                   # Lawn, turf, vegetation
+    4: "gravel"                  # Loose aggregate, crushed stone pebbles
+    5: "sand"                    # Loose sand, beaches, fine outdoor dust
+    6: "soil"                    # Bare compacted earth, dirt trails
+    7: "mud"                     # Wet earth, saturated soil
+    8: "wet_surface"             # Water puddles, saturated wet ground
+    9: "tile_ceramic_vitrified"  # Ceramic and vitrified indoor floor tiles (rectilinear grout)
+    10: "carpet"                 # Office carpet, commercial loop, rugs
+    11: "marble"                 # Polished marble flooring with branching veins
+    12: "granite"                # Crystalline speckled salt-and-pepper granite
+    13: "polished_stone"         # Honed limestone, smooth natural stone slabs
+    14: "concrete_floor"         # Indoor industrial concrete, epoxy-coated screed
+    15: "wood_laminate"          # Hardwood planks, parquet, laminate flooring
+    16: "vinyl_linoleum"         # Resilient vinyl sheets, linoleum, PVC tiles
+    17: "rubber_floor"           # High-traction rubber gym tiles, coin-top flooring
+    18: "indoor_mat"             # Entrance mats, ribbed runners, floor mats
+
+  # Visualization Colors (BGR format) for each class overlay
+  class_colors:
+    0: [128, 128, 128]    # Unknown: Neutral Slate Gray
+    1: [215, 215, 215]    # Concrete Outdoor: Light Gray
+    2: [60, 60, 60]       # Asphalt: Dark Charcoal
+    3: [35, 180, 35]      # Grass: Bright Green
+    4: [180, 160, 130]    # Gravel: Pebble Tan
+    5: [80, 215, 240]     # Sand: Warm Sandy Yellow
+    6: [40, 90, 150]      # Soil: Earth Brown
+    7: [20, 45, 90]       # Mud: Dark Muddy Brown
+    8: [240, 180, 50]     # Wet Surface: Specular Cyan
+    9: [230, 200, 110]    # Tile (Ceramic/Vitrified): Azure Light Ceramic
+    10: [150, 80, 140]    # Carpet: Plum / Muted Purple
+    11: [240, 230, 210]   # Marble: Carrara Off-White
+    12: [140, 120, 100]   # Granite: Bronze-Charcoal Speckle
+    13: [200, 175, 160]   # Polished Stone: Honed Limestone
+    14: [180, 180, 175]   # Concrete Floor (Indoor): Industrial Screed Gray
+    15: [50, 120, 190]    # Wood / Laminate: Warm Amber Wood
+    16: [190, 190, 130]   # Vinyl / Linoleum: Pale Resilient Olive
+    17: [80, 80, 80]      # Rubber Floor: Matte Dark Rubber
+    18: [100, 150, 180]   # Indoor Mat: Denim Blue Runner

@@ -1,0 +1,32 @@
+# ==============================================================================
+# Terrain Geometry Configuration
+# ==============================================================================
+geometry:
+  # Voxel downsampling leaf size in meters for pointcloud processing
+  voxel_size: 0.03
+  
+  # Pointcloud crop box relative to camera optical frame (X: right, Y: down, Z: forward)
+  crop_box:
+    x_min: -2.5
+    x_max: 2.5
+    y_min: -0.5
+    y_max: 1.5
+    z_min: 0.2
+    z_max: 5.0
+    
+  # RANSAC Plane Fitting
+  ransac:
+    distance_threshold: 0.035  # meters (inlier threshold)
+    max_iterations: 200
+    min_inliers_ratio: 0.25
+    expected_ground_normal: [0.0, -1.0, 0.0]  # In camera optical frame, floor normal points up (-Y)
+    max_normal_deviation_deg: 35.0            # Max allowed slope angle for nominal ground plane
+    
+  # Local Grid Analysis
+  grid:
+    cell_size_m: 0.10          # 10cm x 10cm cells for rover footprint
+    min_points_per_cell: 5
+    max_slope_deg: 25.0        # Rover maximum climbable incline
+    roughness_threshold_m: 0.04 # Standard deviation of height > 4cm is rough
+    step_height_obstacle_m: 0.06 # Discontinuity > 6cm is an untraversable step
+
